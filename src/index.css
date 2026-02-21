@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 185 72% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 185 60% 94%;
+    --accent-foreground: 185 72% 28%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 185 72% 40%;
+
+    --radius: 0.75rem;
+
+    --safe: 152 60% 42%;
+    --safe-foreground: 0 0% 100%;
+    --suspicious: 38 92% 50%;
+    --suspicious-foreground: 0 0% 100%;
+    --dangerous: 0 72% 51%;
+    --dangerous-foreground: 0 0% 100%;
+
+    --glow-primary: 185 72% 40%;
+    --hero-gradient: linear-gradient(135deg, hsl(220 25% 8%) 0%, hsl(210 30% 14%) 50%, hsl(185 40% 16%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 25% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 22% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 22% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 185 72% 48%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 220 18% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 18% 14%;
+    --muted-foreground: 215 12% 55%;
+
+    --accent: 185 40% 14%;
+    --accent-foreground: 185 72% 60%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 18%;
+    --input: 220 18% 18%;
+    --ring: 185 72% 48%;
+
+    --safe: 152 60% 48%;
+    --safe-foreground: 0 0% 100%;
+    --suspicious: 38 92% 55%;
+    --suspicious-foreground: 0 0% 0%;
+    --dangerous: 0 72% 55%;
+    --dangerous-foreground: 0 0% 100%;
+
+    --glow-primary: 185 72% 48%;
+    --hero-gradient: linear-gradient(135deg, hsl(220 25% 4%) 0%, hsl(210 30% 8%) 50%, hsl(185 40% 10%) 100%);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(185 90% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.3), 0 0 60px hsl(var(--glow-primary) / 0.1);
+  }
+
+  .glow-safe {
+    box-shadow: 0 0 20px hsl(var(--safe) / 0.3);
+  }
+
+  .glow-suspicious {
+    box-shadow: 0 0 20px hsl(var(--suspicious) / 0.3);
+  }
+
+  .glow-dangerous {
+    box-shadow: 0 0 20px hsl(var(--dangerous) / 0.3);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-scan-line {
+    animation: scanLine 2s ease-in-out infinite;
+  }
+}
+
+@keyframes scanLine {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(100%); opacity: 1; }
+}
